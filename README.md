@@ -1,61 +1,66 @@
-SenyuzPay - Kişisel Harcama Takip Uygulaması
-Senyuz Pay, kullanıcıların günlük harcamalarını kaydedebildiği, kategorize edebildiği ve verilerini güvenli bir şekilde PostgreSQL veritabanında saklayabildiği bir mobil finans yönetim uygulamasıdır.
+# SenyuszPay
 
- Özellikler
-Kullanıcı Girişi: Kullanıcı adı ve şifre ile güvenli giriş.
+> A full-stack mobile expense tracker connecting a React Native client to an Express API and PostgreSQL.
 
-Harcama Yönetimi: Yeni harcama ekleme ve geçmiş harcamaları listeleme.
+![React Native](https://img.shields.io/badge/React_Native-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 
-Kişiselleştirme: Her kullanıcı sadece kendi harcamalarını görür (AsyncStorage & kullanici_id eşleşmesi).
+## Overview
 
-🛠 Kullanılan Teknolojiler
-Frontend: React Native, Expo, Expo Router, TypeScript
+SenyuszPay is a learning-focused full-stack application for recording and reviewing personal expenses. The mobile experience is the main focus; the project also gave me hands-on practice designing Express routes, executing parameterized PostgreSQL queries, and connecting client state to remote data.
 
-Backend: Node.js, Express.js
+## Features
 
-Veritabanı: PostgreSQL
+- Create an account and sign in
+- Keep the active user available on the device
+- Add expenses for the signed-in user
+- Load a user-specific expense history
+- Delete expense records through the API
+- Connect the Expo client to a local Node.js server
 
-Depolama: AsyncStorage (Local Session Management)
+## Stack
 
- Kurulum
-1. Backend Kurulumu
-Bash
- Projeyi klonlayın
-git clone https://github.com/mustafasenyusz/senyuszPay.git
+| Layer | Technology |
+| --- | --- |
+| Mobile frontend | React Native, Expo, Expo Router |
+| Language | TypeScript, JavaScript |
+| API | Node.js, Express |
+| Database | PostgreSQL, node-postgres |
+| Client persistence | AsyncStorage |
 
-Backend klasörüne gidin (varsa)
-cd backend
+## API surface
 
- Gerekli paketleri kurun
+```text
+GET    /harcamalar/:kullanici_id
+POST   /harcama-ekle
+DELETE /harcama-sil/:id
+POST   /login
+POST   /kayit-ol
+```
+
+## Run locally
+
+```bash
+git clone https://github.com/mustafasenyusz/SenyuszPay.git
+cd SenyuszPay
 npm install
-
-Sunucuyu başlatın
-node index.js
-2. Veritabanı Yapılandırması
-PostgreSQL üzerinde finansyonetimdb adında bir veritabanı oluşturun ve aşağıdaki tabloları ekleyin:
-
-SQL
-CREATE TABLE kullanicilar (
-    id SERIAL PRIMARY KEY,
-    kullanici_adi VARCHAR(50),
-    sifre VARCHAR(50)
-);
-
-CREATE TABLE harcamalar (
-    id SERIAL PRIMARY KEY,
-    kullanici_id INTEGER REFERENCES kullanicilar(id),
-    harcamaBalik VARCHAR(100),
-    harcamaMiktar DECIMAL(10,2)
-);
-3. Mobil Uygulama Kurulumu
-Bash
-Ana dizine dönün
-cd ..
-
-Gerekli paketleri kurun
-npm install
-
-Uygulamayı başlatın
+node backend.js
 npx expo start
-⚠️ Önemli Not
-Uygulamanın fiziksel cihazda veya emülatörde backend ile iletişim kurabilmesi için fetch isteklerindeki IP adresini kendi yerel IP adresinizle değiştirmeyi unutmayın.
+```
+
+Create the required PostgreSQL database and update the local database connection and mobile API base URL before starting the app.
+
+## Engineering roadmap
+
+- Move database credentials and API URLs into environment configuration
+- Hash passwords and add token-based authentication
+- Add request validation and consistent API errors
+- Introduce migrations, tests, and a dedicated server structure
+
+This repository represents my current backend learning path. My strongest area is frontend development, and I am actively improving my Node.js, Express, SQL, and database design skills through projects like this one.
+
+## Developer
+
+Built by [Mustafa Şenyüz](https://github.com/mustafasenyusz).
